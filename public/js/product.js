@@ -43,7 +43,7 @@
         <button class="btn btn-green btn-lg" data-add>Add to basket</button>
         <button class="btn btn-orange btn-lg" data-buy>Buy now</button>
       </div>
-      <div class="trust"><span>🌿 Single origin</span><span>🔒 Secure checkout</span><span>📦 Ships in 1–2 days</span><span>🌍 Worldwide delivery</span></div>
+      <div class="trust"><span>🌿 Single origin</span><span>🔒 Secure checkout</span><span>📦 Ships in 1–2 days</span><span>🚚 All-India delivery</span></div>
       <div class="facts">
         <div class="fact"><span>Tasting notes</span><strong>${p.notes.map(M.esc).join(' · ')}</strong></div>
         <div class="fact"><span>Origin</span><strong>${M.esc(p.origin)}</strong></div>
@@ -59,7 +59,7 @@
   const panels = [
     M.esc(p.description),
     'Keep the pouch zipped and away from heat, steam and sunlight. Whole spices stay at their best for 12+ months; ground spices for 6 months. Grind just before cooking for the most aroma.',
-    'Packed within 1–2 working days. India: ₹79, free over ₹999, delivered in 2–6 days. International express from ₹1,100 (Gulf), ₹1,300 (Asia) or ₹1,900 (UK, EU, US, Canada, Australia), delivered in 5–12 working days. Cash on delivery available in India.'
+    'Packed within 1–2 working days and delivered across India in 2–6 days by tracked courier. Shipping is ₹79, free on orders over ₹999. Cash on delivery available.'
   ];
 
   function render() {

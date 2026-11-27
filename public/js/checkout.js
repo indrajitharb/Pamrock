@@ -24,13 +24,13 @@
         <div class="fgrid">
           <div class="field full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><span class="msg"></span></div>
           <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="msg"></span></div>
-          <div class="field"><label for="phone">Phone (with country code)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98xxx xxxxx" required><span class="msg"></span></div>
+          <div class="field"><label for="phone">${config.countries.length > 1 ? 'Phone (with country code)' : 'Mobile number'}</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98xxx xxxxx" required><span class="msg"></span></div>
         </div>
       </section>
       <section class="co-section">
         <h2><b>2</b> Delivery address</h2>
         <div class="fgrid">
-          <div class="field full"><label for="country">Country</label><select id="country" name="country" autocomplete="country">${countryOpts}</select><span class="msg"></span></div>
+          ${config.countries.length > 1 ? `<div class="field full"><label for="country">Country</label><select id="country" name="country" autocomplete="country">${countryOpts}</select><span class="msg"></span></div>` : `<div class="field full"><label>Country</label><div class="fixed-country"><strong>India</strong><span>We currently deliver within India only</span></div><input type="hidden" name="country" value="IN"></div>`}
           <div class="field full"><label for="line1">Street address</label><input id="line1" name="line1" autocomplete="address-line1" placeholder="House / flat, street" required><span class="msg"></span></div>
           <div class="field full"><label for="line2">Apartment, landmark (optional)</label><input id="line2" name="line2" autocomplete="address-line2"><span class="msg"></span></div>
           <div class="field"><label for="city">City / town</label><input id="city" name="city" autocomplete="address-level2" required><span class="msg"></span></div>
@@ -42,7 +42,7 @@
       <section class="co-section">
         <h2><b>3</b> Payment</h2>
         <div class="pay-opts">
-          <label class="pay-opt"><input type="radio" name="pay" value="online" checked><div><strong>Pay online</strong><span>UPI, cards, net banking &amp; wallets · international cards accepted</span></div><div class="pay-logos"><em>UPI</em><em>VISA</em><em>MC</em><em>RuPay</em></div></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="online" checked><div><strong>Pay online</strong><span>UPI, cards, net banking &amp; wallets${config.international ? ' · international cards accepted' : ''}</span></div><div class="pay-logos"><em>UPI</em><em>VISA</em><em>MC</em><em>RuPay</em></div></label>
           <label class="pay-opt" data-cod><input type="radio" name="pay" value="cod"><div><strong>Cash on delivery</strong><span data-cod-note>India only · up to ${M.inr(config.codLimit)}</span></div></label>
         </div>
         ${config.payments.razorpay ? '' : '<p class="small muted" style="margin:12px 0 0">⚙️ Store is in <strong>demo payment mode</strong> until Razorpay keys are added on the server.</p>'}

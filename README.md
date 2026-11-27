@@ -46,6 +46,10 @@ node server.js
 
 Your address, phone, email, GSTIN, FSSAI number and grievance officer are set **once** in `M.BUSINESS` at the top of `public/js/store.js`. They appear on the policy pages (`/terms`, `/privacy`, `/refund-policy`, `/shipping-policy`), the `/contact` page and the footer. Replace the placeholder values before going live, and have the policy text reviewed for your business.
 
+## Selling outside India
+
+The store is **India only** right now: checkout accepts Indian addresses only, prices show in ₹ only, and the site copy and policies describe India-wide delivery. To sell abroad again, set `SHIP_INTERNATIONAL=1` in `.env` and restart. Countries and rates are in `server.js` (`ALL_COUNTRIES`, `SHIP`). Also update the FAQ, the "To your door" step and the Shipping / Refund policy text, which currently say India only.
+
 ## Going live checklist
 
 1. `cp .env.example .env` and fill it in: Razorpay keys, `SECURE_COOKIES=1`, `DISABLE_DEMO_PAYMENTS=1`.

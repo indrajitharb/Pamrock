@@ -36,7 +36,7 @@ const COD_LIMIT = Number(process.env.COD_LIMIT || 10000);
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
 // ----------------------------------------------------------- business ----
-const COUNTRIES = [
+const ALL_COUNTRIES = [
   ['IN', 'India', 'IN'], ['AE', 'United Arab Emirates', 'GCC'], ['SA', 'Saudi Arabia', 'GCC'],
   ['QA', 'Qatar', 'GCC'], ['OM', 'Oman', 'GCC'], ['KW', 'Kuwait', 'GCC'], ['BH', 'Bahrain', 'GCC'],
   ['SG', 'Singapore', 'ASIA'], ['MY', 'Malaysia', 'ASIA'], ['LK', 'Sri Lanka', 'ASIA'],
@@ -45,7 +45,11 @@ const COUNTRIES = [
   ['DE', 'Germany', 'ROW'], ['FR', 'France', 'ROW'], ['NL', 'Netherlands', 'ROW'],
   ['IE', 'Ireland', 'ROW'], ['IT', 'Italy', 'ROW'], ['ES', 'Spain', 'ROW']
 ].map(([code, name, zone]) => ({ code, name, zone }));
+// India only for now. Set SHIP_INTERNATIONAL=1 (in .env) to sell to the other countries above again.
+const SHIP_INTERNATIONAL = process.env.SHIP_INTERNATIONAL === '1';
+const COUNTRIES = SHIP_INTERNATIONAL ? ALL_COUNTRIES : ALL_COUNTRIES.filter((c) => c.code === 'IN');
 const COUNTRY = Object.fromEntries(COUNTRIES.map((c) => [c.code, c]));
+const COUNTRY_NAME = Object.fromEntries(ALL_COUNTRIES.map((c) => [c.code, c.name]));
 
 // Shipping in INR. Domestic: flat ₹79, free over ₹999. International: first 500g + each extra 500g.
 const SHIP = {
@@ -65,10 +69,11 @@ function shippingFor(country, subtotal, grams) {
 }
 
 // Display-only conversion rates (INR → currency). Orders are always charged in INR.
-const CURRENCIES = {
+const ALL_CURRENCIES = {
   INR: { symbol: '₹', rate: 1 }, USD: { symbol: '$', rate: 0.0113 }, EUR: { symbol: '€', rate: 0.0098 },
   GBP: { symbol: '£', rate: 0.0086 }, AED: { symbol: 'AED ', rate: 0.0415 }, SGD: { symbol: 'S$', rate: 0.0147 }
 };
+const CURRENCIES = SHIP_INTERNATIONAL ? ALL_CURRENCIES : { INR: ALL_CURRENCIES.INR };
 
 const STATUSES = [
   'pending_payment', 'payment_failed', 'confirmed', 'processing', 'packed',
@@ -217,7 +222,7 @@ function adminOrder(o) {
   return {
     ...publicOrder(o, []),
     accessKey: o.access_key, updatedAt: o.updated_at, email: o.email, phone: o.phone,
-    address: { line1: o.address_line1, line2: o.address_line2, city: o.city, state: o.state, postalCode: o.postal_code, country: o.country, countryName: COUNTRY[o.country]?.name || o.country },
+    address: { line1: o.address_line1, line2: o.address_line2, city: o.city, state: o.state, postalCode: o.postal_code, country: o.country, countryName: COUNTRY_NAME[o.country] || o.country },
     notes: o.notes, rzpOrderId: o.rzp_order_id, rzpPaymentId: o.rzp_payment_id, displayCurrency: o.display_currency,
     stockApplied: Boolean(o.stock_applied),
     events: events.map((e) => ({ id: e.id, status: e.status, label: STATUS_LABEL[e.status] || e.status, note: e.note, actor: e.actor, public: Boolean(e.public), at: e.created_at }))
@@ -342,7 +347,7 @@ function validateCustomer(c = {}) {
   if (!/^[+\d][\d\s-]{6,}$/.test(out.phone)) errors.phone = 'Please enter a valid phone number.';
   if (out.line1.length < 4) errors.line1 = 'Please enter your street address.';
   if (out.city.length < 2) errors.city = 'Please enter your city.';
-  if (!COUNTRY[out.country]) errors.country = 'Please choose a country we ship to.';
+  if (!COUNTRY[out.country]) errors.country = SHIP_INTERNATIONAL ? 'Please choose a country we ship to.' : 'We currently deliver within India only.';
   if (out.country === 'IN' && !/^\d{6}$/.test(out.postalCode)) errors.postalCode = 'Indian PIN codes have 6 digits.';
   if (out.country !== 'IN' && out.postalCode.length < 3) errors.postalCode = 'Please enter your postal code.';
   if (out.country === 'IN' && out.state.length < 2) errors.state = 'Please choose your state.';
@@ -417,7 +422,7 @@ const route = (method, pattern, handler, opts = {}) => {
 // ---- public: catalogue & config
 route('GET', '/api/config', () => ({
   countries: COUNTRIES.map(({ code, name, zone }) => ({ code, name, zone, cod: code === 'IN' })),
-  currencies: CURRENCIES, shipping: SHIP, codLimit: COD_LIMIT,
+  currencies: CURRENCIES, shipping: SHIP, codLimit: COD_LIMIT, international: SHIP_INTERNATIONAL,
   payments: { razorpay: RAZORPAY_ENABLED, razorpayKey: RAZORPAY_ENABLED ? RZP_KEY : null, demo: DEMO_PAYMENTS }
 }));
 
@@ -657,7 +662,7 @@ route('GET', '/api/admin/stats', ({ url }) => {
     for (const v of JSON.parse(r.variants)) if (v.stock <= 10) lowStock.push({ slug: r.slug, name: r.name, variant: v.label, stock: v.stock });
   }
   const byCountry = db.prepare(`SELECT country, COUNT(*) AS orders, SUM(total) AS revenue FROM orders WHERE ${COUNTS_AS_SALE} AND created_at >= ? GROUP BY country ORDER BY revenue DESC`).all(since)
-    .map((r) => ({ ...r, name: COUNTRY[r.country]?.name || r.country }));
+    .map((r) => ({ ...r, name: COUNTRY_NAME[r.country] || r.country }));
   return {
     days, revenue: cur.revenue, orders: cur.orders, aov: cur.orders ? Math.round(cur.revenue / cur.orders) : 0,
     prevRevenue: prev.revenue, prevOrders: prev.orders, byStatus, series,

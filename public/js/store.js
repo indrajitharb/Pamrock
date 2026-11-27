@@ -137,7 +137,7 @@
       <div class="ft-top">
         <div class="ft-brand">
           <a href="/" class="ft-logo" aria-label="Pamrock Coffee & Spices — home">${BADGE(46)}<svg class="ft-word" viewBox="0 0 463 111" aria-hidden="true">${M.wordmark('currentColor', { width: 463 })}</svg></a>
-          <p>Single-origin pepper, cardamom and coffee from the hills of Wayanad, Kerala — packed fresh in stand-up pouches and shipped to kitchens worldwide.</p>
+          <p>Single-origin pepper, cardamom and coffee from the hills of Wayanad, Kerala — packed fresh in stand-up pouches and delivered to kitchens across India.</p>
           <form class="ft-news" data-subscribe>
             <label for="news-email" class="sr-only">Email address</label>
             <input id="news-email" type="email" required placeholder="Your email for harvest news" autocomplete="email">
@@ -158,13 +158,23 @@
       <div class="ft-bottom">
         <span>© ${year} ${esc(M.BUSINESS.legalName)} · Made for the world with ♥ in Wayanad</span>
         <div class="ft-bottom-right">
-          <label class="footer-currency">Prices in <select data-currency aria-label="Currency">${['INR', 'USD', 'EUR', 'GBP', 'AED', 'SGD'].map((c) => `<option ${c === M.currency ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+          <label class="footer-currency" data-currency-wrap hidden>Prices in <select data-currency aria-label="Currency"></select></label>
           <span>Secure payments by Razorpay</span>
         </div>
       </div>
     </div>`;
   }
 
+  // Currency picker appears only when the store sells in more than one currency
+  function currencyPicker() {
+    M.config().then((c) => {
+      const keys = Object.keys(c.currencies || {});
+      const wrap = document.querySelector('[data-currency-wrap]');
+      if (!wrap || keys.length < 2) return;
+      wrap.querySelector('select').innerHTML = keys.map((k) => `<option ${k === M.currency ? 'selected' : ''}>${k}</option>`).join('');
+      wrap.hidden = false;
+    }).catch(() => {});
+  }
   document.addEventListener('change', (e) => { const sel = e.target.closest('[data-currency]'); if (sel) M.setCurrency(sel.value); });
 
   // Subscribe forms anywhere on the page
@@ -387,6 +397,6 @@
     document.querySelectorAll('[data-biz-if]').forEach((el) => { if (!B[el.dataset.bizIf]) el.remove(); });
   }
   M.fillBusiness = fillBusiness;
-  function boot() { header(); footer(); drawer(); updateCount(); fillBusiness(); }
+  function boot() { header(); footer(); currencyPicker(); drawer(); updateCount(); fillBusiness(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

@@ -100,30 +100,25 @@
         ${pill(24, 432, 168, '✓ Nitrogen-flushed')}${pill(330, 432, 146, '✓ Zip-lock seal')}
       </svg>`;
     },
-    // 5 · To the world
+    // 5 · To your door (India)
     () => {
-      const C = [250, 250], R = 180;
-      const land = [[210, 150, 52, 30], [222, 262, 48, 74], [322, 178, 92, 56], [304, 254, 22, 34], [362, 270, 26, 20], [392, 352, 42, 26], [92, 172, 52, 54], [124, 300, 30, 52]];
+      const INDIA = [[205, 38], [232, 30], [258, 52], [262, 88], [292, 112], [322, 150], [350, 170], [384, 186], [420, 190], [452, 180], [482, 196], [476, 226], [452, 236], [440, 262], [420, 256], [404, 272], [396, 300], [372, 322], [350, 346], [322, 374], [302, 398], [288, 428], [268, 462], [252, 486], [236, 466], [222, 432], [208, 396], [196, 356], [184, 320], [172, 300], [150, 292], [124, 276], [104, 256], [110, 234], [140, 226], [150, 204], [160, 176], [150, 148], [172, 124], [190, 96], [196, 64]];
+      const inside = (x, y) => { let c = false; for (let i = 0, j = INDIA.length - 1; i < INDIA.length; j = i++) { const [xi, yi] = INDIA[i], [xj, yj] = INDIA[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
       let dots = '';
-      for (let y = C[1] - R; y <= C[1] + R; y += 11) for (let x = C[0] - R; x <= C[0] + R; x += 11) {
-        if ((x - C[0]) ** 2 + (y - C[1]) ** 2 > (R - 6) ** 2) continue;
-        if (land.some(([lx, ly, rx, ry]) => ((x - lx) / rx) ** 2 + ((y - ly) / ry) ** 2 <= 1)) dots += `<circle cx="${x}" cy="${y}" r="2.3"/>`;
-      }
-      const O = [300, 270];
-      const dest = [['Dubai', 256, 214, -48, -6], ['London', 200, 140, -52, -10], ['Toronto', 96, 160, -20, -12], ['Singapore', 364, 290, 12, 18], ['Sydney', 404, 360, 12, 4]];
+      for (let y = 30; y <= 490; y += 10) for (let x = 100; x <= 486; x += 10) if (inside(x, y)) dots += `<circle cx="${x}" cy="${y}" r="2.6"/>`;
+      const O = [226, 436];
+      const dest = [['Delhi', 238, 170, 10, -6], ['Mumbai', 178, 318, -58, 4], ['Kolkata', 398, 288, 10, 4], ['Hyderabad', 266, 336, 10, -6], ['Chennai', 288, 404, 10, 4]];
       const arcs = dest.map(([n, x, y, lx, ly]) => {
         const mx = (O[0] + x) / 2, my = (O[1] + y) / 2, d = Math.hypot(x - O[0], y - O[1]);
-        return `<path class="jr-route" d="M${O[0]} ${O[1]}Q${mx} ${my - d * 0.45} ${x} ${y}" fill="none" stroke="#ABFC79" stroke-width="2"/>
-          <circle cx="${x}" cy="${y}" r="4.5" fill="#F7F3E2"/><text x="${x + lx}" y="${y + ly}" fill="#F7F3E2" opacity=".85" style="font:600 12px 'DM Sans',sans-serif">${n}</text>`;
+        return `<path class="jr-route" d="M${O[0]} ${O[1]}Q${mx - d * 0.18} ${my - d * 0.2} ${x} ${y}" fill="none" stroke="#ABFC79" stroke-width="2"/>
+          <circle cx="${x}" cy="${y}" r="4.5" fill="#F7F3E2"/><text x="${x + lx}" y="${y + ly}" fill="#F7F3E2" opacity=".9" style="font:600 12px 'DM Sans',sans-serif">${n}</text>`;
       }).join('');
       return `<svg viewBox="0 0 500 500" aria-hidden="true">
-        <circle cx="250" cy="250" r="${R}" fill="#21503F"/>
-        <g fill="none" stroke="#ABFC79" stroke-opacity=".12">${[60, 120, 168].map((rx) => `<ellipse cx="250" cy="250" rx="${rx}" ry="${R}"/>`).join('')}${[-120, -60, 0, 60, 120].map((o) => `<ellipse cx="250" cy="${250 + o}" rx="${Math.sqrt(R * R - o * o).toFixed(1)}" ry="10"/>`).join('')}</g>
-        <g fill="#ABFC79" fill-opacity=".38">${dots}</g>
-        <circle cx="250" cy="250" r="${R}" fill="none" stroke="#ABFC79" stroke-opacity=".3" stroke-width="1.5"/>
+        <polygon points="${INDIA.map((p) => p.join(',')).join(' ')}" fill="#21503F" stroke="#ABFC79" stroke-opacity=".35" stroke-width="1.5" stroke-linejoin="round"/>
+        <g fill="#ABFC79" fill-opacity=".32">${dots}</g>
         ${arcs}
         <circle class="jr-pulse" cx="${O[0]}" cy="${O[1]}" r="18" fill="#F2652A" opacity=".4"/><circle cx="${O[0]}" cy="${O[1]}" r="7" fill="#F2652A" stroke="#fff" stroke-width="2.5"/>
-        <text x="${O[0] + 12}" y="${O[1] + 24}" fill="#ABFC79" style="font:700 12px 'DM Sans',sans-serif">Wayanad</text>
+        <text x="${O[0] - 74}" y="${O[1] + 5}" fill="#ABFC79" style="font:700 12px 'DM Sans',sans-serif">Wayanad</text>
       </svg>`;
     }
   ];
@@ -133,7 +128,7 @@
     { bg: '#F9E3B9', ink: '#193F34', cap: 'In the sun', title: 'Slow-dried on bamboo mats', desc: 'Berries are spread on clean bamboo mats and turned through the day until they crinkle black — slow sun-drying that locks the aroma in, with no artificial heat.', facts: ['4–7 days in the sun', 'Turned by hand', 'No artificial drying'] },
     { bg: '#EFE6D1', ink: '#193F34', cap: 'At the sieve', title: 'Graded bold, sorted twice', desc: 'Every lot is winnowed, sieved by size and checked for density. Light berries and pinheads are removed — only the bold grades go into a Pamrock pouch.', facts: ['Sieved to 5mm+', 'Density checked', 'Hand-sorted twice'] },
     { bg: '#CDF5AE', ink: '#193F34', cap: 'In the pouch', title: 'Sealed fresh with nitrogen', desc: 'We pack in small batches into zip-lock stand-up pouches, flushing out the oxygen with nitrogen so the oils — and the flavour — stay put.', facts: ['Nitrogen-flushed', 'Resealable zip-lock', 'Small-batch packing'] },
-    { bg: '#193F34', ink: '#ABFC79', cap: 'To the world', title: 'Shipped to your door, anywhere', desc: 'From Wayanad to Dubai, London or Toronto — tracked, insured and with the paperwork customs needs, so your spices arrive without fuss.', facts: ['20+ countries', 'Tracked door to door', 'Customs paperwork included'] }
+    { bg: '#193F34', ink: '#ABFC79', cap: 'To your door', title: 'Delivered across India', desc: 'From our hills in Wayanad to Delhi, Mumbai or Kolkata — tracked door to door by trusted couriers, with cash on delivery if you prefer.', facts: ['All-India delivery', 'Tracked door to door', 'Cash on delivery'] }
   ];
 
   M.initJourney = function initJourney(hero) {

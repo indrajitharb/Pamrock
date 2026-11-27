@@ -481,6 +481,9 @@ section { position: relative; }
 .co-section { background: var(--paper); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); border: 1.5px solid var(--line); margin-bottom: 18px; }
 .co-section h2 { margin: 0 0 18px; font-family: var(--f-display); font-stretch: 75%; font-weight: 800; text-transform: uppercase; font-size: 28px; color: var(--green); display: flex; align-items: center; gap: 12px; }
 .co-section h2 b { width: 32px; height: 32px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-size: 16px; }
+.fixed-country { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--cream); border: 1.5px solid rgba(25, 63, 52, .12); }
+.fixed-country strong { color: var(--green); }
+.fixed-country span { font-size: 13px; color: var(--muted); }
 .pay-opts { display: grid; gap: 10px; }
 .pay-opt { display: flex; gap: 14px; align-items: center; border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; cursor: pointer; transition: .2s; background: var(--paper); }
 .pay-opt:has(input:checked) { border-color: var(--green); box-shadow: 0 0 0 4px rgba(171, 252, 121, .6); }
