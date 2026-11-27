@@ -1,6 +1,6 @@
-// Pamrock Coffee & Spices — run the store locally.
+// Pamrock Coffee & Spices — run the store locally. (Not used on Vercel — named so Vercel does not auto-detect it.)
 //
-//   node server.js            → http://localhost:4600
+//   node local-server.js      → http://localhost:4600
 //
 // Uses a local SQLite database in ./data. On Vercel the same app runs from api/index.js instead.
 'use strict';

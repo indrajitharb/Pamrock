@@ -5,7 +5,7 @@ Online store for **Pamrock Coffee & Spices** — single-origin pepper, cardamom 
 Everything is in this folder, with **no npm packages to install**. It runs on Node.js 22.13 or newer and uses Node's built-in SQLite database.
 
 ```bash
-node server.js
+node local-server.js
 ```
 
 - Store → http://localhost:4600
@@ -48,7 +48,7 @@ Your address, phone, email, GSTIN, FSSAI number and grievance officer are set **
 
 ## Selling outside India
 
-The store is **India only** right now: checkout accepts Indian addresses only, prices show in ₹ only, and the site copy and policies describe India-wide delivery. To sell abroad again, set `SHIP_INTERNATIONAL=1` in `.env` and restart. Countries and rates are in `server.js` (`ALL_COUNTRIES`, `SHIP`). Also update the FAQ, the "To your door" step and the Shipping / Refund policy text, which currently say India only.
+The store is **India only** right now: checkout accepts Indian addresses only, prices show in ₹ only, and the site copy and policies describe India-wide delivery. To sell abroad again, set `SHIP_INTERNATIONAL=1` in `.env` and restart. Countries and rates are in `lib/app.js` (`ALL_COUNTRIES`, `SHIP`). Also update the FAQ, the "To your door" step and the Shipping / Refund policy text, which currently say India only.
 
 ## Deploy on Vercel (live site)
 
@@ -72,7 +72,7 @@ Notes:
 ## Run it on your computer
 
 ```bash
-node server.js
+node local-server.js
 ```
 
 Uses a local database file in `data/` (no Turso needed). The demo payment gateway is on locally so you can test the whole flow.
@@ -90,7 +90,7 @@ Uses a local database file in `data/` (no Turso needed). The demo payment gatewa
 api/index.js         Vercel serverless entry (all /api requests)
 lib/app.js           API routes, orders, payments, admin auth, schema
 lib/db.js            Database layer: local SQLite file, or Turso on Vercel
-server.js            Run locally (serves pages + API on port 4600)
+local-server.js      Run locally (serves pages + API on port 4600)
 vercel.json          Vercel config: page URLs, /api routing, Mumbai region
 catalog.js           Seed products (used only when the database is empty)
 public/              All pages, styles, scripts and images
