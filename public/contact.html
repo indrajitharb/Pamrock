@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us · Pamrock Coffee &amp; Spices</title>
+  <meta name="description" content="Contact Pamrock Coffee &amp; Spices in Wayanad, Kerala — phone, email, address and contact form.">
+  <meta name="theme-color" content="#193F34">
+  <link rel="icon" href="/img/pamrock-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Sans:opsz,wght@9..40,400..800&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header data-site-header></header>
+  <main class="page contact">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Home</a> / Contact</nav>
+      <header class="legal-head">
+        <span class="story-eyebrow">Contact</span>
+        <h1>We’d love to hear from you.</h1>
+        <p class="legal-lede">Questions about an order, our spices or a bulk enquiry? We’re a small team in Wayanad and reply within one working day.</p>
+      </header>
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <div class="c-card"><span class="c-ico" aria-hidden="true">📍</span><div><h3>Visit or write to us</h3><p><strong data-biz="legalName"></strong><br><span data-biz="address"></span></p></div></div>
+          <div class="c-card"><span class="c-ico" aria-hidden="true">📞</span><div><h3>Call us</h3><p><span data-biz="phone"></span></p><p class="c-sub" data-biz="hours"></p></div></div>
+          <div class="c-card" data-biz-if="whatsapp"><span class="c-ico" aria-hidden="true">💬</span><div><h3>WhatsApp</h3><p><span data-biz="whatsapp"></span></p></div></div>
+          <div class="c-card"><span class="c-ico" aria-hidden="true">✉️</span><div><h3>Email</h3><p><span data-biz="email"></span></p><p class="c-sub">For orders, include your order ID.</p></div></div>
+          <div class="c-card c-reg"><div><h3>Business details</h3>
+            <dl><dt>Registered name</dt><dd data-biz="legalName"></dd>
+            <div data-biz-if="gstin"><dt>GSTIN</dt><dd data-biz="gstin"></dd></div>
+            <div data-biz-if="fssai"><dt>FSSAI Lic. No.</dt><dd data-biz="fssai"></dd></div>
+            <dt>Grievance officer</dt><dd><span data-biz="grievanceOfficer"></span><br><span data-biz="grievanceEmail"></span></dd></dl>
+          </div></div>
+        </div>
+        <form class="form-card contact-form" data-contact novalidate>
+          <h3>Send us a message</h3>
+          <div class="fgrid">
+            <div class="field"><label for="c-name">Your name *</label><input id="c-name" name="name" required autocomplete="name"><span class="msg"></span></div>
+            <div class="field"><label for="c-email">Email *</label><input id="c-email" name="email" type="email" required autocomplete="email"><span class="msg"></span></div>
+            <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"><span class="msg"></span></div>
+            <div class="field"><label for="c-order">Order ID (if any)</label><input id="c-order" name="order" placeholder="MLH-…"><span class="msg"></span></div>
+            <div class="field full"><label for="c-topic">Topic</label><select id="c-topic" name="topic"><option>My order</option><option>Shipping &amp; delivery</option><option>Returns &amp; refunds</option><option>Product question</option><option>Wholesale &amp; export</option><option>Something else</option></select></div>
+            <div class="field full"><label for="c-msg">Message *</label><textarea id="c-msg" name="message" required></textarea><span class="msg"></span></div>
+          </div>
+          <p class="small muted" style="margin:12px 0 0">We use your details only to reply. See our <a href="/privacy" style="text-decoration:underline">Privacy Policy</a>.</p>
+          <button class="btn btn-green btn-lg btn-block" style="margin-top:16px">Send message</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer data-site-footer></footer>
+  <script src="/js/pouch.js"></script>
+  <script src="/js/store.js"></script>
+  <script>
+  (() => {
+    const M = Malhar, form = document.querySelector('[data-contact]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = form.elements;
+      form.querySelectorAll('.field').forEach((x) => { x.classList.remove('err'); const m = x.querySelector('.msg'); if (m) m.textContent = ''; });
+      const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+      const message = `Topic: ${f.topic.value}${f.order.value.trim() ? `\nOrder: ${f.order.value.trim().toUpperCase()}` : ''}\n\n${f.message.value.trim()}`;
+      try {
+        await M.api('/api/enquiries', { method: 'POST', body: { kind: 'contact', name: f.name.value, email: f.email.value, phone: f.phone.value, products: f.topic.value, message: f.message.value.trim() ? message : '' } });
+        form.innerHTML = '<div class="empty-state"><span class="script" style="font-size:40px">thank you!</span><h3>Message received</h3><p class="muted">We’ll reply within one working day.</p></div>';
+      } catch (err) {
+        for (const [k, msg] of Object.entries(err.data?.fields || {})) { const x = f[k]?.closest('.field'); if (x) { x.classList.add('err'); x.querySelector('.msg').textContent = msg; } }
+        M.toast(err.message, 'err'); btn.disabled = false; btn.textContent = 'Send message';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

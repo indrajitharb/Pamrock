@@ -1,0 +1,13 @@
+{
+  "name": "malhar-pamrock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Malhar by Pamrock Coffee & Spices — storefront, checkout, order tracking and admin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
