@@ -5,6 +5,7 @@
 // (never the secret values themselves) — handy right after setting things up in Vercel.
 'use strict';
 const { handle, init } = require('../lib/app');
+const db = require('../lib/db');
 
 function hint(e) {
   const m = String((e && e.message) || e);
@@ -30,9 +31,15 @@ module.exports = async (req, res) => {
     console.error('Database init failed:', e);
     return json(res, 503, {
       error: 'The store database is not available yet. Please try again shortly.',
-      ...(isHealth ? { status: 'error', hint: hint(e), env: { TURSO_DATABASE_URL: Boolean(process.env.TURSO_DATABASE_URL), TURSO_AUTH_TOKEN: Boolean(process.env.TURSO_AUTH_TOKEN) } } : {})
+      ...(isHealth ? { status: 'error', hint: hint(e), env: db.envInfo() } : {})
     });
   }
-  if (isHealth) return json(res, 200, { status: 'ok', database: 'connected' });
+  if (isHealth) {
+    const admins = await db.get('SELECT COUNT(*) AS n FROM admins');
+    return json(res, 200, {
+      status: 'ok', database: 'connected', env: db.envInfo(),
+      admin: admins.n > 0 ? 'ready' : 'missing — set ADMIN_EMAIL and ADMIN_PASSWORD in Vercel, then redeploy'
+    });
+  }
   return handle(req, res);
 };
