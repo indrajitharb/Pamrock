@@ -133,7 +133,7 @@
     { bg: '#F9E3B9', ink: '#193F34', cap: 'In the sun', title: 'Slow-dried on bamboo mats', desc: 'Berries are spread on clean bamboo mats and turned through the day until they crinkle black — slow sun-drying that locks the aroma in, with no artificial heat.', facts: ['4–7 days in the sun', 'Turned by hand', 'No artificial drying'] },
     { bg: '#EFE6D1', ink: '#193F34', cap: 'At the sieve', title: 'Graded bold, sorted twice', desc: 'Every lot is winnowed, sieved by size and checked for density. Light berries and pinheads are removed — only the bold grades go into a Pamrock pouch.', facts: ['Sieved to 5mm+', 'Density checked', 'Hand-sorted twice'] },
     { bg: '#CDF5AE', ink: '#193F34', cap: 'In the pouch', title: 'Sealed fresh with nitrogen', desc: 'We pack in small batches into zip-lock stand-up pouches, flushing out the oxygen with nitrogen so the oils — and the flavour — stay put.', facts: ['Nitrogen-flushed', 'Resealable zip-lock', 'Small-batch packing'] },
-    { bg: '#193F34', ink: '#ABFC79', cap: 'To the world', title: 'Shipped to your door, anywhere', desc: 'From Wayanad to Dubai, London or Toronto — tracked, insured and with the paperwork customs needs, so your spices arrive without fuss.', facts: ['20+ countries', 'Tracked door to door', 'Export documents included'] }
+    { bg: '#193F34', ink: '#ABFC79', cap: 'To the world', title: 'Shipped to your door, anywhere', desc: 'From Wayanad to Dubai, London or Toronto — tracked, insured and with the paperwork customs needs, so your spices arrive without fuss.', facts: ['20+ countries', 'Tracked door to door', 'Customs paperwork included'] }
   ];
 
   M.initJourney = function initJourney(hero) {

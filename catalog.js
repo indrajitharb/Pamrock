@@ -34,7 +34,7 @@ module.exports = [
     name: 'Tellicherry Extra Bold',
     variant: 'TGEB · Hand-sorted 4.8mm+',
     category: 'pepper',
-    badge: 'Export grade',
+    badge: 'Top grade',
     heat: 4,
     short: 'The world’s most prized pepper grade — only the largest, ripest berries make the cut.',
     description:

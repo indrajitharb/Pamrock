@@ -9,7 +9,7 @@
 
   // ---------------------------------------------------------- render ----
   // ticker
-  const tick = ['Wayanad black pepper', 'Tellicherry extra bold', 'Green cardamom 8mm', 'White pepper', 'Wild long pepper', 'Robusta coffee', 'Hand-picked', 'Sun-dried', 'Export grade'];
+  const tick = ['Wayanad black pepper', 'Tellicherry extra bold', 'Green cardamom 8mm', 'White pepper', 'Wild long pepper', 'Robusta coffee', 'Hand-picked', 'Sun-dried', 'Bold grade'];
   const tickHtml = tick.map((t) => `<span>${t}${M.peppercorn(26)}</span>`).join('');
   $('[data-ticker]').innerHTML = tickHtml + tickHtml;
 

@@ -303,7 +303,7 @@ function priceCart(rawItems, country, couponCode) {
   const c = applyCoupon(couponCode, subtotal);
   if (c.error) return { error: c.error, couponError: true };
   const shipping = country ? shippingFor(country, subtotal - c.discount, grams) : null;
-  if (country && shipping === null) return { error: 'We don’t ship to that country yet — send us an export enquiry instead.' };
+  if (country && shipping === null) return { error: 'We don’t ship to that country yet — please contact us and we’ll see what we can do.' };
   return {
     items, subtotal, grams, discount: c.discount, coupon: c.coupon, couponDescription: c.description,
     shipping: shipping ?? 0, total: subtotal - c.discount + (shipping ?? 0), warnings
@@ -861,7 +861,7 @@ const MIME = {
   '.ico': 'image/x-icon', '.json': 'application/json', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml'
 };
 const PRETTY = {
-  '/': 'index.html', '/shop': 'shop.html', '/checkout': 'checkout.html', '/track': 'track.html', '/admin': 'admin/index.html', '/export': 'index.html',
+  '/': 'index.html', '/shop': 'shop.html', '/checkout': 'checkout.html', '/track': 'track.html', '/admin': 'admin/index.html',
   '/terms': 'terms.html', '/privacy': 'privacy.html', '/refund-policy': 'refund-policy.html', '/shipping-policy': 'shipping-policy.html', '/contact': 'contact.html'
 };
 function serveStatic(req, res, pathname) {

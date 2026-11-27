@@ -113,13 +113,13 @@
     el.className = 'site-header';
     el.innerHTML = `<div class="header-inner">
       ${LOGO()}
-      <nav class="main-nav" aria-label="Main">${link('/shop', 'Shop')}${link('/#story', 'Story')}${link('/#export', 'Export')}${link('/track', 'Track order')}</nav>
+      <nav class="main-nav" aria-label="Main">${link('/shop', 'Shop')}${link('/#story', 'Story')}${link('/track', 'Track order')}${link('/contact', 'Contact')}</nav>
       <div class="header-actions">
         <button class="cart-btn" data-open-cart aria-label="Open cart">Cart <span class="cart-count" data-cart-count>0</span></button>
         <button class="menu-btn" data-menu aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
-    <div class="mobile-nav" data-mobile-nav>${link('/shop', 'Shop')}${link('/#story', 'Our story')}${link('/#journey', 'Farm to world')}${link('/#export', 'Export &amp; bulk')}${link('/track', 'Track your order')}${link('/contact', 'Contact')}</div>`;
+    <div class="mobile-nav" data-mobile-nav>${link('/shop', 'Shop')}${link('/#story', 'Our story')}${link('/#journey', 'Farm to world')}${link('/track', 'Track your order')}${link('/contact', 'Contact')}</div>`;
     const mb = el.querySelector('[data-menu]');
     mb.addEventListener('click', () => { const open = el.classList.toggle('nav-open'); mb.setAttribute('aria-expanded', open); });
     el.querySelectorAll('[data-mobile-nav] a').forEach((a) => a.addEventListener('click', () => el.classList.remove('nav-open')));
@@ -148,7 +148,7 @@
         <nav class="ft-cols" aria-label="Footer">
           <div><h4>Shop</h4><a href="/shop?c=pepper">Pepper</a><a href="/shop?c=cardamom">Cardamom</a><a href="/shop?c=coffee">Coffee</a><a href="/shop">All products</a></div>
           <div><h4>Help</h4><a href="/track">Track an order</a><a href="/shipping-policy">Shipping policy</a><a href="/refund-policy">Returns &amp; refunds</a><a href="/#faq">FAQs</a><a href="/contact">Contact us</a></div>
-          <div><h4>Pamrock</h4><a href="/#story">Our story</a><a href="/#export">Wholesale &amp; export</a><p><span data-biz="addressLine"></span></p><a href="tel:${M.BUSINESS.phone.replace(/[^\d+]/g, '')}">${esc(M.BUSINESS.phone)}</a><a href="mailto:${esc(M.BUSINESS.email)}">${esc(M.BUSINESS.email)}</a></div>
+          <div><h4>Pamrock</h4><a href="/#story">Our story</a><a href="/#journey">Farm to world</a><p><span data-biz="addressLine"></span></p><a href="tel:${M.BUSINESS.phone.replace(/[^\d+]/g, '')}">${esc(M.BUSINESS.phone)}</a><a href="mailto:${esc(M.BUSINESS.email)}">${esc(M.BUSINESS.email)}</a></div>
         </nav>
       </div>
       <div class="ft-legal">
