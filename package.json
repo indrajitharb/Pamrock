@@ -1,8 +1,8 @@
 {
-  "name": "malhar-pamrock",
+  "name": "pamrock-store",
   "version": "1.0.0",
   "private": true,
-  "description": "Malhar by Pamrock Coffee & Spices — storefront, checkout, order tracking and admin",
+  "description": "Pamrock Coffee & Spices — storefront, checkout, order tracking and admin (Vercel + Turso, or local Node)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

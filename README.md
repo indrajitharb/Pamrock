@@ -50,34 +50,52 @@ Your address, phone, email, GSTIN, FSSAI number and grievance officer are set **
 
 The store is **India only** right now: checkout accepts Indian addresses only, prices show in ₹ only, and the site copy and policies describe India-wide delivery. To sell abroad again, set `SHIP_INTERNATIONAL=1` in `.env` and restart. Countries and rates are in `server.js` (`ALL_COUNTRIES`, `SHIP`). Also update the FAQ, the "To your door" step and the Shipping / Refund policy text, which currently say India only.
 
+## Deploy on Vercel (live site)
+
+The pages are served by Vercel directly; everything under `/api` runs as one serverless function (`api/index.js`). Orders, products and customers are stored in **Turso** — hosted SQLite with a free plan — because Vercel can't keep files between requests.
+
+1. **Add the database.** In Vercel open your project → **Storage** → connect **Turso** (or create a free database at turso.tech). Make sure the project has these environment variables:
+   - `TURSO_DATABASE_URL` (looks like `libsql://your-db.turso.io`)
+   - `TURSO_AUTH_TOKEN`
+2. **Add your admin login.** Project → **Settings → Environment Variables**:
+   - `ADMIN_EMAIL` — e.g. `admin@pamrock.in`
+   - `ADMIN_PASSWORD` — a long password only you know (used once, to create the admin account)
+3. **Redeploy** (Deployments → ⋯ → Redeploy). On the first visit the database tables are created, the 9 products and 2 coupons are added, and your admin account is created.
+4. Open `https://<your-site>/admin` and sign in.
+
+Notes:
+- The demo "simulate payment" button is **off on Vercel**, so nobody can fake a paid order. Until you add payment-gateway keys, the live checkout offers **cash on delivery only**.
+- When you have Razorpay keys, add `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` the same way and redeploy.
+- Pick the Turso region closest to India (Mumbai). Functions run in Mumbai (`bom1` in `vercel.json`).
+- To change the admin password later, use **Admin → Settings** (changing `ADMIN_PASSWORD` after the first run has no effect).
+
+## Run it on your computer
+
+```bash
+node server.js
+```
+
+Uses a local database file in `data/` (no Turso needed). The demo payment gateway is on locally so you can test the whole flow.
+
 ## Going live checklist
 
-1. `cp .env.example .env` and fill it in: Razorpay keys, `SECURE_COOKIES=1`, `DISABLE_DEMO_PAYMENTS=1`.
-2. In the Razorpay dashboard, add a webhook to `https://<your-domain>/api/payments/webhook` for the `payment.captured` and `order.paid` events. Put its secret in `RAZORPAY_WEBHOOK_SECRET`.
-3. Delete `data/pamrock.db*` to clear the test orders. A fresh database is seeded on the next start.
-4. Review the placeholder content before launch:
-   - product prices and stock in `catalog.js` (or the admin)
-   - the contact email `hello@pamrock.in`
-   - shipping rates (`SHIP` in `server.js`)
-   - the homepage stats and copy in `public/index.html`
-5. Host it on any server or VPS that runs Node 22.13+, for example Render, Railway, Fly.io, a DigitalOcean droplet or AWS Lightsail. It needs a **persistent disk** for the `data/` folder, so serverless hosts such as Vercel are not a fit as-is. Put it behind HTTPS.
-6. Back up `data/pamrock.db` regularly.
+1. Replace the placeholder business details in `M.BUSINESS` (`public/js/store.js`).
+2. Review prices and stock (Admin → Products), the homepage copy and the policy pages.
+3. Connect a payment gateway (see above), and in its dashboard add a webhook to `https://<your-domain>/api/payments/webhook` for the `payment.captured` and `order.paid` events.
+4. Connect your domain in Vercel (Project → Settings → Domains).
 
 ## Files
 
 ```
-server.js            HTTP server, API, SQLite schema, payments, admin auth
+api/index.js         Vercel serverless entry (all /api requests)
+lib/app.js           API routes, orders, payments, admin auth, schema
+lib/db.js            Database layer: local SQLite file, or Turso on Vercel
+server.js            Run locally (serves pages + API on port 4600)
+vercel.json          Vercel config: page URLs, /api routing, Mumbai region
 catalog.js           Seed products (used only when the database is empty)
-public/index.html    Home page            public/js/home.js     home scroll choreography
-public/shop.html     Shop                 public/js/product.js  product page
-public/checkout.html Checkout             public/js/checkout.js
-public/track.html    Order tracking       public/js/track.js
-public/js/store.js   Cart, currency, header/footer, cart drawer (shared)
-public/js/pouch.js   Stand-up pouch + spice SVG renderer
-public/js/art.js     Illustrations (hills, vines, journey, export scene)
-public/js/pay.js     Razorpay / demo gateway hand-off
+public/              All pages, styles, scripts and images
 public/admin/        Admin single-page app
-data/                SQLite database (created on first run, git-ignored)
+data/                Local SQLite database (created on first run, git-ignored)
 ```
 
 ## Ideas for next steps

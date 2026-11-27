@@ -15,6 +15,7 @@
     return;
   }
 
+  const onlineOk = Boolean(config.payments.razorpay || config.payments.demo);
   const countryOpts = config.countries.map((c) => `<option value="${c.code}" ${c.code === 'IN' ? 'selected' : ''}>${M.esc(c.name)}</option>`).join('');
   root.innerHTML = `<form class="checkout" data-form novalidate>
     <div>
@@ -42,10 +43,10 @@
       <section class="co-section">
         <h2><b>3</b> Payment</h2>
         <div class="pay-opts">
-          <label class="pay-opt"><input type="radio" name="pay" value="online" checked><div><strong>Pay online</strong><span>UPI, cards, net banking &amp; wallets${config.international ? ' · international cards accepted' : ''}</span></div><div class="pay-logos"><em>UPI</em><em>VISA</em><em>MC</em><em>RuPay</em></div></label>
-          <label class="pay-opt" data-cod><input type="radio" name="pay" value="cod"><div><strong>Cash on delivery</strong><span data-cod-note>India only · up to ${M.inr(config.codLimit)}</span></div></label>
+          <label class="pay-opt" data-online ${onlineOk ? '' : 'hidden'}><input type="radio" name="pay" value="online" ${onlineOk ? 'checked' : ''}><div><strong>Pay online</strong><span>UPI, cards, net banking &amp; wallets${config.international ? ' · international cards accepted' : ''}</span></div><div class="pay-logos"><em>UPI</em><em>VISA</em><em>MC</em><em>RuPay</em></div></label>
+          <label class="pay-opt" data-cod><input type="radio" name="pay" value="cod" ${onlineOk ? '' : 'checked'}><div><strong>Cash on delivery</strong><span data-cod-note>India only · up to ${M.inr(config.codLimit)}</span></div></label>
         </div>
-        ${config.payments.razorpay ? '' : '<p class="small muted" style="margin:12px 0 0">⚙️ Store is in <strong>demo payment mode</strong> until Razorpay keys are added on the server.</p>'}
+        ${config.payments.demo ? '<p class="small muted" style="margin:12px 0 0">⚙️ Store is in <strong>demo payment mode</strong> until a payment gateway is connected.</p>' : ''}${onlineOk ? '' : '<p class="small muted" style="margin:12px 0 0">Online payment (UPI, cards) is coming soon. For now, pay in cash when your order arrives.</p>'}
       </section>
     </div>
     <aside class="summary" aria-label="Order summary">
@@ -85,7 +86,8 @@
     const codOk = country === 'IN' && quote.total <= config.codLimit;
     const codEl = $('[data-cod]');
     codEl.classList.toggle('disabled', !codOk);
-    if (!codOk && form.pay.value === 'cod') form.querySelector('input[value=online]').checked = true;
+    if (!codOk && form.pay.value === 'cod' && onlineOk) form.querySelector('input[value=online]').checked = true;
+    if (!codOk && !onlineOk) { showError(`Orders over ${M.inr(config.codLimit)} can’t be paid in cash yet — please contact us to complete a larger order.`); $('[data-place]').disabled = true; return; }
     $('[data-cod-note]').textContent = country !== 'IN' ? 'Available for Indian addresses only' : `India only · up to ${M.inr(config.codLimit)}`;
     $('[data-lines]').innerHTML = quote.items.map((i) => `<div class="sum-line"><div class="sum-thumb">${M.pouch({ ...i, variants: [] }, { weight: i.variant, shadow: false })}<b>${i.qty}</b></div><div><strong>${M.esc(i.name)}</strong><br><span style="opacity:.7">${M.esc(i.variant)} · ${M.fmt(i.unitPrice)}</span></div><strong>${M.fmt(i.lineTotal)}</strong></div>`).join('');
     const ship = quote.shipping === 0 ? '<span style="color:var(--lime)">Free</span>' : M.fmt(quote.shipping);
